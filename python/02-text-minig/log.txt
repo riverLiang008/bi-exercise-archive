@@ -1,0 +1,42 @@
+Notebook: text_mining.ipynb
+
+--- PubMed text mining [setup] ---
+Block completed.
+
+--- 1. Search PubMed and save CSV [pubmed-functions] ---
+Block completed.
+
+--- 1. Search PubMed and save CSV [run-step-1] ---
+[1/3] CSV format OK: pmid, title, abstract. 40 rows from 40 PubMed hits.
+Example CSV record: PMID 29856958; title=A Hematogenous Route for Medulloblastoma Leptomeningeal Metastases.; abstract length=0
+Block completed.
+
+--- 2. Import CSV into SQLite [sqlite-functions] ---
+Block completed.
+
+--- 2. Import CSV into SQLite [run-step-2] ---
+[2/3] SQLite format OK: 40 rows; pmid is the primary key.
+SQLite schema (name, type, primary-key position): [('pmid', 'TEXT', 1), ('title', 'TEXT', 0), ('abstract', 'TEXT', 0)]
+Block completed.
+
+--- 3. Filter abstracts and export TSV [myc-functions] ---
+Block completed.
+
+--- 3. Filter abstracts and export TSV [run-step-3] ---
+[3/3] TSV format OK: 4 matches; tab-separated pmid and title.
+Matched PMIDs: ['22832581', '24493713', '25739120', '28504719']
+Block completed.
+
+--- Offline tests [tests] ---
+test_csv_sqlite_tsv (builtins.TextMiningTests.test_csv_sqlite_tsv)
+Verify file round-tripping, MYC filtering, and numeric PMID order. ... ok
+test_pubmed_xml (builtins.TextMiningTests.test_pubmed_xml)
+Verify author matching and extraction of titles and abstracts. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.097s
+
+OK
+Block completed.
+
+All code blocks completed.

@@ -1,0 +1,26 @@
+Notebook: text_processing.ipynb
+
+--- 1. Read and filter FASTA records [read-fasta] ---
+[1/3] Read 17,481 FASTA records. Selected 385 human TR V-REGION records.
+Header format OK. Example allele and aligned length: TRAV1-1*01 107
+Example record: allele=TRAV1-1*01, aligned length=107
+Block completed.
+
+--- 2. Extract CDR1 and CDR2 [extract-cdrs] ---
+[2/3] Extracted CDRs for 385 alleles. Collapsed 0 identical duplicates.
+Aligned length and duplicate consistency checks passed.
+Example CDR pair: TRAV1-1*01 TSGFYG NALDGL
+Example TRAV1-1*01: positions 27-38 TSG......FYG -> TSGFYG
+Example TRAV1-1*01: positions 56-65 NAL....DGL -> NALDGL
+Block completed.
+
+--- 3. Write and validate TSV [write-tsv] ---
+[3/3] Wrote 385 data rows to cdr_sequences.tsv.
+TSV header, row content, and all three README examples passed.
+allele	cdr1	cdr2
+TRAV26-1*01	TISGNEY	GLKNN
+TRBV14*01	SGHDN	FVKESK
+TRBV7-8*01	SGHVS	FQNEAQ
+Block completed.
+
+All code blocks completed.

@@ -1,0 +1,8 @@
+Started: 2026-11-23 17:53:21 +0800
+Source: /c/Users/13067/River/projectWorkPlace/RA-Ref.537341-BI/C++/scripts/../exercises/pearson_problem.cpp
+
+--- Compile ---
+Compile exit code: 0
+
+--- Run ---
+Run exit code: 0

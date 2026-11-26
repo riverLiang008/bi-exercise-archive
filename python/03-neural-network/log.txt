@@ -1,0 +1,52 @@
+Notebook: neural_network.ipynb
+
+--- 1. Parse FASTA and normalize species labels [parse] ---
+[1/4] Parsed 22,523 records; kept 21,072 IG/TR records from 40 species.
+Records per species: {'Bos taurus': 1156, 'Camelus dromedarius': 118, 'Canis lupus': 829, 'Capra hircus': 103, 'Cercocebus atys': 16, 'Ctenopharyngodon idella': 257, 'Danio rerio': 566, 'Equus caballus': 454, 'Felis catus': 545, 'Gallus gallus': 196, 'Gorilla gorilla': 1269, 'Heterocephalus glaber': 330, 'Homo sapiens': 2648, 'Lemur catta': 354, 'Macaca fascicularis': 357, 'Macaca mulatta': 1994, 'Macaca nemestrina': 20, 'Mesocricetus auratus': 68, 'Mus cookii': 1, 'Mus minutoides': 5, 'Mus musculus': 2056, 'Mus pahari': 9, 'Mus saxicola': 1, 'Mus spretus': 23, 'Mustela putorius': 730, 'Neogale vison': 97, 'Oncorhynchus mykiss': 472, 'Ornithorhynchus anatinus': 161, 'Oryctolagus cuniculus': 653, 'Ovis aries': 912, 'Pan troglodytes': 351, 'Papio anubis': 16, 'Pongo abelii': 1393, 'Pongo pygmaeus': 1065, 'Rattus norvegicus': 707, 'Rattus rattus': 4, 'Salmo salar': 499, 'Sus scrofa': 379, 'Tursiops truncatus': 114, 'Vicugna pacos': 144}
+Records shorter than 60 nt: 2940
+Records with non-ACGT characters: 225
+Unrecognized species labels: {}
+Block completed.
+
+--- 2. Split groups and encode sequence windows [split] ---
+train: (73423, 60, 4); species counts: {'Bos taurus': 3915, 'Camelus dromedarius': 456, 'Canis lupus': 3226, 'Capra hircus': 578, 'Cercocebus atys': 43, 'Ctenopharyngodon idella': 797, 'Danio rerio': 1989, 'Equus caballus': 1439, 'Felis catus': 2295, 'Gallus gallus': 777, 'Gorilla gorilla': 4039, 'Heterocephalus glaber': 1128, 'Homo sapiens': 5818, 'Lemur catta': 1476, 'Macaca fascicularis': 1548, 'Macaca mulatta': 6376, 'Macaca nemestrina': 56, 'Mesocricetus auratus': 1251, 'Mus musculus': 7219, 'Mus pahari': 14, 'Mus spretus': 87, 'Mustela putorius': 3331, 'Neogale vison': 388, 'Oncorhynchus mykiss': 1532, 'Ornithorhynchus anatinus': 700, 'Oryctolagus cuniculus': 2316, 'Ovis aries': 3524, 'Pan troglodytes': 1066, 'Papio anubis': 50, 'Pongo abelii': 4504, 'Pongo pygmaeus': 4161, 'Rattus norvegicus': 3646, 'Salmo salar': 1908, 'Sus scrofa': 999, 'Tursiops truncatus': 280, 'Vicugna pacos': 491}
+validation: (14143, 60, 4); species counts: {'Bos taurus': 823, 'Camelus dromedarius': 98, 'Canis lupus': 813, 'Capra hircus': 88, 'Cercocebus atys': 13, 'Ctenopharyngodon idella': 126, 'Danio rerio': 487, 'Equus caballus': 296, 'Felis catus': 486, 'Gallus gallus': 186, 'Gorilla gorilla': 648, 'Heterocephalus glaber': 273, 'Homo sapiens': 486, 'Lemur catta': 302, 'Macaca fascicularis': 201, 'Macaca mulatta': 1393, 'Macaca nemestrina': 21, 'Mesocricetus auratus': 183, 'Mus musculus': 1720, 'Mus pahari': 10, 'Mus spretus': 11, 'Mustela putorius': 698, 'Neogale vison': 64, 'Oncorhynchus mykiss': 374, 'Ornithorhynchus anatinus': 147, 'Oryctolagus cuniculus': 548, 'Ovis aries': 788, 'Pan troglodytes': 167, 'Papio anubis': 13, 'Pongo abelii': 789, 'Pongo pygmaeus': 659, 'Rattus norvegicus': 725, 'Salmo salar': 183, 'Sus scrofa': 168, 'Tursiops truncatus': 64, 'Vicugna pacos': 92}
+test: (15128, 60, 4); species counts: {'Bos taurus': 937, 'Camelus dromedarius': 87, 'Canis lupus': 751, 'Capra hircus': 117, 'Cercocebus atys': 12, 'Ctenopharyngodon idella': 142, 'Danio rerio': 490, 'Equus caballus': 326, 'Felis catus': 486, 'Gallus gallus': 160, 'Gorilla gorilla': 673, 'Heterocephalus glaber': 254, 'Homo sapiens': 1353, 'Lemur catta': 275, 'Macaca fascicularis': 180, 'Macaca mulatta': 1449, 'Macaca nemestrina': 8, 'Mesocricetus auratus': 179, 'Mus musculus': 1533, 'Mus pahari': 15, 'Mus spretus': 19, 'Mustela putorius': 679, 'Neogale vison': 76, 'Oncorhynchus mykiss': 307, 'Ornithorhynchus anatinus': 146, 'Oryctolagus cuniculus': 500, 'Ovis aries': 750, 'Pan troglodytes': 172, 'Papio anubis': 15, 'Pongo abelii': 805, 'Pongo pygmaeus': 673, 'Rattus norvegicus': 674, 'Salmo salar': 448, 'Sus scrofa': 292, 'Tursiops truncatus': 60, 'Vicugna pacos': 85}
+[2/4] Encoded 36 species. No exact window overlap; linked gene groups share a split.
+Windows with non-ACGT bases skipped: 288
+Cross-split duplicates removed: {'train': 0, 'validation': 2804, 'test': 4578}
+Species without coverage in all splits: ['Mus cookii', 'Mus minutoides', 'Mus saxicola', 'Rattus rattus']
+Window length: 60 nt; stride: 30 nt; include the final possible start.
+Channel order: A, C, G, T. Each encoded position has one active channel.
+Assigned connected gene groups: {'train': 6159, 'validation': 1726, 'test': 2170}
+Window counts after filtering: {'train': 73423, 'validation': 14143, 'test': 15128}
+Example training window: shape=(60, 4), species=Bos taurus
+First four one-hot rows: [[1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]]
+Block completed.
+
+--- 3. Train a one-dimensional convolutional classifier [train] ---
+Epoch 01: loss=3.300, validation macro F1=0.043, accuracy=0.137
+Epoch 02: loss=3.132, validation macro F1=0.057, accuracy=0.116
+Epoch 03: loss=3.075, validation macro F1=0.069, accuracy=0.141
+Epoch 04: loss=3.045, validation macro F1=0.060, accuracy=0.132
+Epoch 05: loss=3.031, validation macro F1=0.063, accuracy=0.134
+Epoch 06: loss=3.019, validation macro F1=0.070, accuracy=0.122
+Epoch 07: loss=3.014, validation macro F1=0.067, accuracy=0.138
+Epoch 08: loss=3.009, validation macro F1=0.066, accuracy=0.132
+Epoch 09: loss=3.005, validation macro F1=0.065, accuracy=0.142
+Epoch 10: loss=2.999, validation macro F1=0.074, accuracy=0.131
+Epoch 11: loss=2.995, validation macro F1=0.065, accuracy=0.124
+Epoch 12: loss=2.992, validation macro F1=0.067, accuracy=0.129
+[3/4] Selected epoch 10 with validation macro F1 0.074.
+Validation F1 for the five least represented training species: {'Mus pahari': 0.0, 'Cercocebus atys': 0.019, 'Papio anubis': 0.021, 'Macaca nemestrina': 0.036, 'Mus spretus': 0.0}
+Block completed.
+
+--- 4. Evaluate the test set and save the confusion matrix [evaluate] ---
+[4/4] Matrix count check passed: 15,128 windows, 1,926 correct.
+Test accuracy: 0.127. Test macro F1: 0.086.
+Species outside the evaluation: ['Mus cookii', 'Mus minutoides', 'Mus saxicola', 'Rattus rattus']
+Saved confusion_matrix.png. Rows: predicted species. Columns: true species.
+Matrix shape: (36, 36)
+Block completed.
+
+All code blocks completed.

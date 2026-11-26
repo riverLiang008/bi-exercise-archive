@@ -1,0 +1,9 @@
+Started: 2026-11-22 18:39:22 +0800
+Source: /c/Users/13067/River/projectWorkPlace/RA-Ref.537341-BI/C++/exercise-cpp-master/exercise-cpp-master/pearson_problem.cpp
+
+--- Compile ---
+Compile exit code: 0
+
+--- Run ---
+Assertion failed: std::abs(numeric::correlation(xs, n, ys, n)) - 1.0 < tolerance, file C:/Users/13067/River/projectWorkPlace/RA-Ref.537341-BI/C++/exercise-cpp-master/exercise-cpp-master/pearson_problem.cpp, line 95
+Run exit code: 127

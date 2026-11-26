@@ -1,0 +1,71 @@
+diff --git a/C++/exercises/pearson_problem_org.cpp b/C++/exercises/pearson_problem.cpp
+index 558259a..eaaf2bd 100644
+--- a/C++/exercises/pearson_problem_org.cpp
++++ b/C++/exercises/pearson_problem.cpp
+@@ -14,10 +14,10 @@ namespace numeric {
+ template <typename T>
+ double mean(T* xs, size_t n) {
+ 	T s = 0;
+-	for (size_t i = 1; i < n; ++i) {
+-		s += xs[i];
++	for (size_t i = 0; i < n; ++i) {
++		s += xs[i]; // [√] WARN 1: why not start from i = 0
+ 	}
+-	return s / (double)n;
++	return s / (double)n; // [x] WARN 2: No problem. Turn into double first.
+ }
+ 
+ /**
+@@ -30,8 +30,8 @@ template <typename T>
+ double variance(T* xs, size_t n, double mean) {
+ 	T v = 0;
+ 	for (size_t i = 0; i < n; ++i) {
+-		T d = xs[i] - mean;
+-		v = d*d;
++		T d = xs[i] - mean; // WARN: double better. cause int type will lose accuracy.
++		v += d*d; // [√] WARN 3: should be +=
+ 	}
+ 	return v / (double)(n - 1);
+ }
+@@ -61,7 +61,7 @@ double correlation(T* xs, size_t n_x, T* ys, size_t n_y) {
+ 	double mean_x = mean(xs, n_x);
+ 	double sd_x = std::sqrt(variance(xs, n_x, mean_x));
+ 	double mean_y = mean(ys, n_y);
+-	double sd_y = std::sqrt(variance(ys, n_y, mean_x));
++	double sd_y = std::sqrt(variance(ys, n_y, mean_y)); // [√] WARN 7: should be mean_y
+ 
+ 	double dotp = 0;
+ 	for (size_t i = 0; i < n_x; ++i) {
+@@ -70,7 +70,8 @@ double correlation(T* xs, size_t n_x, T* ys, size_t n_y) {
+ 
+ 	double n = n_x;
+ 
+-	return dotp - n * mean_x * mean_y / ((n - 1) * sd_x * sd_y);
++	return (dotp - n * mean_x * mean_y) / ((n - 1) * sd_x * sd_y); // [√] WARN 4: should pay attention to priority of operation
++	// should be (dotp - n * mean_x * mean_y) / ((n - 1) * sd_x * sd_y)
+ }
+ 
+ };
+@@ -86,16 +87,18 @@ int main(int argc, char* argv[]) {
+ 	double xs[n] = {1, 2, 3, 4};
+ 	double ys[n] = {5, 6, 7, 8};
+ 
+-	double* zs = new double[n];
++	double* zs = new double[n]; // WARN 6: new without delete
+ 	for (size_t i = 0; i < n; ++i) {
+-		zs[n-1-i] = xs[i];
++		zs[n-1-i] = xs[i]; // zs = {4, 3, 2, 1}
+ 	}
+ 
+ 	// check that cor(xs, ys) ==  1.0
+-	assert(std::abs(numeric::correlation(xs, n, ys, n)) - 1.0 < tolerance);
++	assert(std::abs(numeric::correlation(xs, n, ys, n) - 1.0) < tolerance); // [√] WARN 9: abs(r - 1.0) < t
+ 
+ 	// check that cor(xs, zs) == -1.0
+-	assert(std::abs(numeric::correlation(xs, n, zs, n)) - (-1.0) < tolerance);
++	assert(std::abs(numeric::correlation(xs, n, zs, n) - (-1.0)) < tolerance); // [√] WARN 8: abs_number + 1.0 > tolerance, assertion always fails.
+ 
++    delete[] zs; // [√] release resource
+ 	return 0;
+ }
++
