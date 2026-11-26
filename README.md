@@ -1,6 +1,6 @@
 # Exercise Submission
 
-I completed the C++ and Python programming exercises and the statistics exercise. The links below point to the solutions, recorded runs, and results.
+This archive includes C++ and Python programming exercises, a statistics exercise, and RA self-assessment materials. The sections below link to solutions, recorded runs, results, and supporting documents.
 
 ## Directory structure
 
@@ -18,8 +18,13 @@ I completed the C++ and Python programming exercises and the statistics exercise
 │   ├── 01-text-processing/   FASTA parsing and CDR extraction
 │   ├── 02-text-minig/        PubMed retrieval and abstract filtering
 │   └── 03-neural-network/    Species classification and evaluation
-└── stat_dev/
-    └── Answer.pdf            Statistics solution
+├── stat_dev/
+│   ├── questions.pdf         Statistics exercise prompt
+│   └── Answer.pdf            Statistics solution
+├── RA_Self_Assessment_Questionnaire_Design_Review_Bilingual.md
+├── Reasoning_Notes_Self_Assessment_Simple_English.docx
+├── Self_Assessment_Form_Raw_Data.md
+└── Self_Assessment_Scenarios_Analysis_River.md
 ```
 
 ## C++ exercises
@@ -46,4 +51,13 @@ Q1 uses the Python standard library. Q2 uses Biopython and requires internet acc
 
 ## Statistics exercise
 
-The written solution is available in [Answer.pdf](./stat_dev/Answer.pdf).
+See the [exercise prompt](./stat_dev/questions.pdf) and [written solution](./stat_dev/Answer.pdf).
+
+## RA self-assessment
+
+| Document | Contents |
+| --- | --- |
+| [Raw response record](./Self_Assessment_Form_Raw_Data.md) | Transcribed questionnaire responses and notes on source coverage. |
+| [Scenario analysis](./Self_Assessment_Scenarios_Analysis_River.md) | Chinese commentary on six scenarios and recurring patterns in the responses. |
+| [Questionnaire design review](./RA_Self_Assessment_Questionnaire_Design_Review_Bilingual.md) | Bilingual review of the questionnaire's structure, strengths, limitations, and possible improvements. |
+| [Reasoning notes](./Reasoning_Notes_Self_Assessment_Simple_English.docx) | Word document with reasoning notes in plain English. |
